@@ -1,6 +1,7 @@
-package Entities;
-import Abilities.Spell;
+package Game.Entities;
 import java.util.ArrayList;
+
+import Game.Entities.Abilities.Spell;
 
 interface Battle {
 	public void receiveDamage(int damage);
@@ -64,15 +65,9 @@ public abstract class Entity implements Battle{
 		return getDamage(chosenSkill);
 	}
 	
-	public int getDamage() {
-		return basicAttackDamage;
-	}
+	abstract public int getDamage();
 
-	public int getDamage(Spell skill) {
-		return basicAttackDamage + skill.getDamageDealt();
-	}
+	abstract public int getDamage(Spell skill);
 
-	public void receiveDamage(int damage) {
-		currentHealth = Math.max(0, currentHealth - damage);
-	}
+	abstract public void receiveDamage(int damage);
 }

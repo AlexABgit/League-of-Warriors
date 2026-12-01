@@ -1,4 +1,4 @@
-package Abilities;
+package Game.Entities.Abilities;
 
 public abstract class Spell{
 	private String type;

@@ -1,4 +1,4 @@
-package Abilities;
+package Game.Entities.Abilities;
 
 public class Fire extends Spell{
 	public Fire(int damage, int mana) {
