@@ -2,6 +2,7 @@ package Game.Entities;
 import java.util.ArrayList;
 
 import Game.Entities.Abilities.Spell;
+import java.util.Random;
 
 interface Battle {
 	public void receiveDamage(int damage);
@@ -11,18 +12,19 @@ interface Battle {
 public abstract class Entity implements Battle{
 	ArrayList<Spell> skills;
 
-	private int maxMana;
-	private int maxHealth;
+	protected int maxMana;
+	protected int maxHealth;
 
-	private int basicAttackDamage;
+	protected  int basicAttackDamage;
 
-	private int currentMana;
-	private int currentHealth;
+	protected  int currentMana;
+	protected  int currentHealth;
 
 	protected boolean isImmuneToFire;
 	protected boolean isImmuneToEarth;
 	protected boolean isImmuneToIce;
 
+	protected Random random;
 	
 	public void increaseHealthByValue(int healAmount) {
 		currentHealth = Math.min(maxHealth, currentHealth + healAmount);
@@ -35,7 +37,7 @@ public abstract class Entity implements Battle{
 	public int attack(Spell chosenSkill, Entity enemy) {
 		if(this.currentMana < chosenSkill.getMana()) {
 			System.out.println("S-a efectuat un basic attack: " + this.getDamage() + "dmg\n");
-			enemy.receiveDamage(basicAttackDamage);
+			enemy.receiveDamage(getDamage());
 			return this.getDamage();
 		}
 
@@ -46,17 +48,17 @@ public abstract class Entity implements Battle{
 
 		if(isImmuneToEarth == true && chosenSkill.getType() == "earth") {
 			System.out.println("The enemy is immune to earth attacks\nReceived only the basic attack\n");
-			enemy.receiveDamage(basicAttackDamage);
+			enemy.receiveDamage(getDamage());
 			return getDamage();
 		}
 		if(isImmuneToFire == true && chosenSkill.getType() == "fire") {
 			System.out.println("The enemy is immune to fire attacks\nReceived only the basic attack\n");
-			enemy.receiveDamage(basicAttackDamage);
+			enemy.receiveDamage(getDamage());
 			return getDamage();
 		}
 		if(isImmuneToIce == true && chosenSkill.getType() == "ice") {
 			System.out.println("The enemy is immune to ice attacks\nReceived only the basic attack\n");
-			enemy.receiveDamage(basicAttackDamage);
+			enemy.receiveDamage(getDamage());
 			return getDamage();
 		}
 
@@ -67,7 +69,9 @@ public abstract class Entity implements Battle{
 	
 	abstract public int getDamage();
 
-	abstract public int getDamage(Spell skill);
+	public int getDamage(Spell chosenSkill) {
+		return getDamage() + chosenSkill.getDamageDealt();
+	}
 
 	abstract public void receiveDamage(int damage);
 }
