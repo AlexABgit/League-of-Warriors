@@ -1,6 +1,9 @@
 package Game.Entities;
 import java.util.ArrayList;
 
+import Game.Entities.Abilities.Earth;
+import Game.Entities.Abilities.Fire;
+import Game.Entities.Abilities.Ice;
 import Game.Entities.Abilities.Spell;
 import java.util.Random;
 
@@ -10,7 +13,7 @@ interface Battle {
 }
 
 public abstract class Entity implements Battle{
-	ArrayList<Spell> skills;
+	protected ArrayList<Spell> skills;
 
 	protected int maxMana;
 	protected int maxHealth;
@@ -25,6 +28,48 @@ public abstract class Entity implements Battle{
 	protected boolean isImmuneToIce;
 
 	protected Random random;
+
+	public Entity() {
+		random = new Random();
+		skills = new ArrayList<Spell>();
+		
+		// 3 default spells
+		skills.add(new Earth(
+			random.nextInt(18, 26),
+			random.nextInt(20, 31)));
+		skills.add(new Fire(
+			random.nextInt(18, 26),
+			random.nextInt(20, 31)));
+		skills.add(new Ice(
+			random.nextInt(18, 26),
+			random.nextInt(20, 31)));
+
+		int bonus_spells_amount = random.nextInt(1, 4);
+
+		for(int i = 1; i <= bonus_spells_amount; ++i) {
+			int spellType = random.nextInt(1, 4);
+			switch (spellType) {
+				case 1:
+					skills.add(new Earth(
+						random.nextInt(18, 26),
+						random.nextInt(20, 31)));
+					break;
+				case 2:
+					skills.add(new Fire(
+						random.nextInt(18, 26),
+						random.nextInt(20, 31)));
+					break;
+				case 3:
+					skills.add(new Ice(
+						random.nextInt(18, 26),
+						random.nextInt(20, 31)));
+					break;
+			}
+		}
+
+		// list of spells is done
+
+	}
 	
 	public void increaseHealthByValue(int healAmount) {
 		currentHealth = Math.min(maxHealth, currentHealth + healAmount);
@@ -46,23 +91,25 @@ public abstract class Entity implements Battle{
 
 		// immunities
 
-		if(isImmuneToEarth == true && chosenSkill.getType() == "earth") {
+		if(isImmuneToEarth == true && chosenSkill.getType().toLowerCase() == "earth") {
 			System.out.println("The enemy is immune to earth attacks\nReceived only the basic attack\n");
 			enemy.receiveDamage(getDamage());
 			return getDamage();
 		}
-		if(isImmuneToFire == true && chosenSkill.getType() == "fire") {
+		if(isImmuneToFire == true && chosenSkill.getType().toLowerCase() == "fire") {
 			System.out.println("The enemy is immune to fire attacks\nReceived only the basic attack\n");
 			enemy.receiveDamage(getDamage());
 			return getDamage();
 		}
-		if(isImmuneToIce == true && chosenSkill.getType() == "ice") {
+		if(isImmuneToIce == true && chosenSkill.getType().toLowerCase() == "ice") {
 			System.out.println("The enemy is immune to ice attacks\nReceived only the basic attack\n");
 			enemy.receiveDamage(getDamage());
 			return getDamage();
 		}
 
 		enemy.receiveDamage(getDamage(chosenSkill));
+
+		skills.remove(chosenSkill);
 
 		return getDamage(chosenSkill);
 	}

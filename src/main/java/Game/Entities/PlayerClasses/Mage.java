@@ -1,7 +1,5 @@
 package Game.Entities.PlayerClasses;
 
-import java.util.Random;
-
 import Game.Entities.Character;
 
 public class Mage extends Character {
@@ -16,23 +14,31 @@ public class Mage extends Character {
 		isImmuneToEarth = false;
 		isImmuneToFire = false;
 		isImmuneToIce = true;
+
+		// healing and mana refill
+		currentHealth = maxHealth;
+		currentMana = maxMana;
+
+		//TODO: list of skills
 	}
 
 	public void updateAttributes() {
 		strength = currentLevel * MAGE_STRENGTH;
 		charisma = currentLevel * MAGE_CHARISMA;
 		dexterity = currentLevel * MAGE_DEXTERITY;
+		basicAttackDamage += 2;
 	}
 
 	public void receiveDamage(int damage) {
 		int decrease = (int)((strength + dexterity) * (0.05));
 		damage -= decrease;
 
-		Random random = new Random();
 		double chance = random.nextDouble();
 
 		if(chance <= 0.1)	// 10% chance
 			damage /= 2;
+
+		currentHealth = Math.max(0, currentHealth - damage);
 	}
 
 	public int getDamage() {

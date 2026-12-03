@@ -16,23 +16,31 @@ public class Rogue extends Character{
 		isImmuneToEarth = true;
 		isImmuneToFire = false;
 		isImmuneToIce = false;
+
+		// healing and mana refill
+		currentHealth = maxHealth;
+		currentMana = maxMana;
+
+		//TODO: list of skills
 	}
 
 	public void updateAttributes() {
 		strength = currentLevel * ROGUE_STRENGTH;
 		charisma = currentLevel * ROGUE_CHARISMA;
 		dexterity = currentLevel * ROGUE_DEXTERITY;
+		basicAttackDamage += 2;
 	}
 
 	public void receiveDamage(int damage) {
 		int decrease = (int)((charisma + strength) * (0.05));
 		damage -= decrease;
 
-		Random random = new Random();
 		double chance = random.nextDouble();
 
 		if(chance <= 0.1)	// 10% chance
 			damage /= 2;
+
+		currentHealth = Math.max(0, currentHealth - damage);
 	}
 
 	public int getDamage() {

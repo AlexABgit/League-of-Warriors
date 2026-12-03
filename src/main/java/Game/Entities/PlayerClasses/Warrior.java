@@ -20,6 +20,13 @@ public class Warrior extends Character {
 		strength = currentLevel * WARRIOR_STRENGTH;
 		charisma = currentLevel * WARRIOR_CHARISMA;
 		dexterity = currentLevel * WARRIOR_DEXTERITY;
+		basicAttackDamage += 2;
+		maxHealth += 5;
+		maxMana += 5;
+
+		// healing and mana refill
+		currentHealth = maxHealth;
+		currentMana = maxMana;
 	}
 
 	public void receiveDamage(int damage) {
@@ -30,6 +37,8 @@ public class Warrior extends Character {
 
 		if(chance <= 0.1)	// 10% chance
 			damage /= 2;
+
+		currentHealth = Math.max(0, currentHealth - damage);
 	}
 
 	public int getDamage() {

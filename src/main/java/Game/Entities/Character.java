@@ -12,6 +12,9 @@ public abstract class Character extends Entity {
 	protected int dexterity;
 
 	public Character(String characterName, int basicAttackDamage, int strength, int charisma, int dexterity) {
+
+		super();
+
 		xp = 0;
 		currentLevel = 1;
 
@@ -32,7 +35,5 @@ public abstract class Character extends Entity {
 		maxMana = 100;	//entity field
 
 		this.basicAttackDamage = basicAttackDamage;	//entity field
-
-		random = new Random();
 	}
 }
