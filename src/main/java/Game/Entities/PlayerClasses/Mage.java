@@ -14,12 +14,6 @@ public class Mage extends Character {
 		isImmuneToEarth = false;
 		isImmuneToFire = false;
 		isImmuneToIce = true;
-
-		// healing and mana refill
-		currentHealth = maxHealth;
-		currentMana = maxMana;
-
-		//TODO: list of skills
 	}
 
 	public void updateAttributes() {
@@ -27,6 +21,13 @@ public class Mage extends Character {
 		charisma = currentLevel * MAGE_CHARISMA;
 		dexterity = currentLevel * MAGE_DEXTERITY;
 		basicAttackDamage += 2;
+
+		maxHealth += 5;
+		maxMana += 5;
+
+		// healing and mana refill
+		currentHealth = maxHealth;
+		currentMana = maxMana;
 	}
 
 	public void receiveDamage(int damage) {

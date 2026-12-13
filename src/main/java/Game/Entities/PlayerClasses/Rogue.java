@@ -16,12 +16,6 @@ public class Rogue extends Character{
 		isImmuneToEarth = true;
 		isImmuneToFire = false;
 		isImmuneToIce = false;
-
-		// healing and mana refill
-		currentHealth = maxHealth;
-		currentMana = maxMana;
-
-		//TODO: list of skills
 	}
 
 	public void updateAttributes() {
@@ -29,6 +23,13 @@ public class Rogue extends Character{
 		charisma = currentLevel * ROGUE_CHARISMA;
 		dexterity = currentLevel * ROGUE_DEXTERITY;
 		basicAttackDamage += 2;
+
+		maxHealth += 5;
+		maxMana += 5;
+
+		// healing and mana refill
+		currentHealth = maxHealth;
+		currentMana = maxMana;
 	}
 
 	public void receiveDamage(int damage) {

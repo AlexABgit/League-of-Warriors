@@ -80,45 +80,34 @@ public abstract class Entity implements Battle{
 	}
 	
 	public int attack(Spell chosenSkill, Entity enemy) {
+
+		int dmg = this.getDamage();
+
 		if(this.currentMana < chosenSkill.getMana()) {
-			System.out.println("S-a efectuat un basic attack: " + this.getDamage() + "dmg\n");
-			enemy.receiveDamage(getDamage());
-			return this.getDamage();
+			System.out.println("S-a efectuat un basic attack: " + dmg + "dmg\n");
+			enemy.receiveDamage(dmg);
+			return dmg;
 		}
 
-		System.out.println("S-a efectuat un skill attack ( +basicAttack ): " + getDamage(chosenSkill) + "dmg\n");
+		System.out.println(chosenSkill.toString());
 		currentMana -= chosenSkill.getMana();
+		skills.remove(chosenSkill);
 
 		// immunities
 
-		if(isImmuneToEarth == true && chosenSkill.getType().toLowerCase() == "earth") {
-			System.out.println("The enemy is immune to earth attacks\nReceived only the basic attack\n");
-			enemy.receiveDamage(getDamage());
-			return getDamage();
-		}
-		if(isImmuneToFire == true && chosenSkill.getType().toLowerCase() == "fire") {
-			System.out.println("The enemy is immune to fire attacks\nReceived only the basic attack\n");
-			enemy.receiveDamage(getDamage());
-			return getDamage();
-		}
-		if(isImmuneToIce == true && chosenSkill.getType().toLowerCase() == "ice") {
-			System.out.println("The enemy is immune to ice attacks\nReceived only the basic attack\n");
-			enemy.receiveDamage(getDamage());
-			return getDamage();
-		}
+		if(enemy.isImmuneToEarth && chosenSkill instanceof Earth ||
+			enemy.isImmuneToFire && chosenSkill instanceof Fire ||
+			enemy.isImmuneToIce && chosenSkill instanceof Ice) {
+				System.out.println("The enemy is immune to " + chosenSkill.getType() + "\nUsed only basic attack\n");
+				return this.getDamage();
+			}
 
-		enemy.receiveDamage(getDamage(chosenSkill));
+		enemy.receiveDamage(dmg + chosenSkill.getDamageDealt());
 
-		skills.remove(chosenSkill);
-
-		return getDamage(chosenSkill);
+		return dmg + chosenSkill.getDamageDealt();
 	}
 	
 	abstract public int getDamage();
-
-	public int getDamage(Spell chosenSkill) {
-		return getDamage() + chosenSkill.getDamageDealt();
-	}
 
 	abstract public void receiveDamage(int damage);
 }
