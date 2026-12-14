@@ -10,20 +10,20 @@ public class Rogue extends Character{
 	private static final int ROGUE_CHARISMA = 2;
 	private static final int ROGUE_DEXTERITY = 5;
 
-	public Rogue(String characterName, int basicAttackDamage) {
-		super(characterName, basicAttackDamage,
-			 ROGUE_STRENGTH, ROGUE_CHARISMA, ROGUE_DEXTERITY);
+	public Rogue(String characterName, int xp, int lvl) {
+		super(characterName, 20 + 2 * (lvl - 1), xp, lvl,
+			 ROGUE_STRENGTH * lvl, ROGUE_CHARISMA * lvl, ROGUE_DEXTERITY * lvl);
 		isImmuneToEarth = true;
 		isImmuneToFire = false;
 		isImmuneToIce = false;
 	}
 
 	public void updateAttributes() {
-		strength = currentLevel * ROGUE_STRENGTH;
-		charisma = currentLevel * ROGUE_CHARISMA;
-		dexterity = currentLevel * ROGUE_DEXTERITY;
-		basicAttackDamage += 2;
+		strength += ROGUE_STRENGTH;
+		charisma += ROGUE_CHARISMA;
+		dexterity += ROGUE_DEXTERITY;
 
+		basicAttackDamage += 2;
 		maxHealth += 5;
 		maxMana += 5;
 

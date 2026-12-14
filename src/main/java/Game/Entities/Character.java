@@ -5,18 +5,19 @@ import java.util.Random;
 public abstract class Character extends Entity {
 	private String characterName;
 	private int xp;
-	protected int currentLevel;
+	protected int lvl;
 
 	protected  int strength;
 	protected int charisma;
 	protected int dexterity;
 
-	public Character(String characterName, int basicAttackDamage, int strength, int charisma, int dexterity) {
+	public Character(String characterName, int basicAttackDamage, int xp, int lvl, int strength, int charisma, int dexterity) {
 
 		super();
 
-		xp = 0;
-		currentLevel = 1;
+		this.xp = xp;
+		
+		this.lvl = lvl;
 
 		this.characterName = characterName;
 
@@ -28,11 +29,11 @@ public abstract class Character extends Entity {
 		this.charisma = charisma;
 		this.dexterity = dexterity;
 
-		currentHealth = 100;	//entity field
-		maxHealth = 100;	//entity field
+		maxHealth = 100 + 5 * (lvl - 1);	//entity field
+		currentHealth = maxHealth;	//entity field
 		
-		currentMana = 100;	//entity field
-		maxMana = 100;	//entity field
+		maxMana = 100 + 5 * (lvl - 1);	//entity field
+		currentMana = maxMana;	//entity field
 
 		this.basicAttackDamage = basicAttackDamage;	//entity field
 	}

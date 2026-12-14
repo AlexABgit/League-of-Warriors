@@ -8,20 +8,20 @@ public class Mage extends Character {
 	private static final int MAGE_CHARISMA = 5;
 	private static final int MAGE_DEXTERITY = 3;
 
-	public Mage(String characterName, int basicAttackDamage) {
-		super(characterName, basicAttackDamage,
-			 MAGE_STRENGTH, MAGE_CHARISMA, MAGE_DEXTERITY);
+	public Mage(String characterName, int xp, int lvl) {
+		super(characterName, 20 + 2 * (lvl - 1), xp, lvl,
+			 MAGE_STRENGTH * lvl, MAGE_CHARISMA * lvl, MAGE_DEXTERITY * lvl);
 		isImmuneToEarth = false;
 		isImmuneToFire = false;
 		isImmuneToIce = true;
 	}
 
 	public void updateAttributes() {
-		strength = currentLevel * MAGE_STRENGTH;
-		charisma = currentLevel * MAGE_CHARISMA;
-		dexterity = currentLevel * MAGE_DEXTERITY;
-		basicAttackDamage += 2;
+		strength += MAGE_STRENGTH;
+		charisma += MAGE_CHARISMA;
+		dexterity += MAGE_DEXTERITY;
 
+		basicAttackDamage += 2;
 		maxHealth += 5;
 		maxMana += 5;
 
