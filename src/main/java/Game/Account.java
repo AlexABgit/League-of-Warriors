@@ -29,5 +29,12 @@ public class Account {
 		this.mapsCompleted = mapsCompleted;
 		this.information = information;
 	}
+
+	public String toString() {
+		return "Player name: " + information.playerName
+			+ "\nCountry: " + information.country
+			+ "\nFavorite games: " + information.favoriteGames
+			+ "\nList of characters: " + characterList + "\n";
+	}
 }
 

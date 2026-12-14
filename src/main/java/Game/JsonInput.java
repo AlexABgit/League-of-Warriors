@@ -1,9 +1,9 @@
+package Game;
 // Citeste conturile din accounts.json (biblioteca org.json).
 // Daca va organizati clasele in pachete, adaugati instructiunile package si import potrivite,
 // de exemplu: import game.entities.Warrior;
 // Calea de mai jos este relativa la folderul din care rulati programul (in IntelliJ, radacina proiectului).
 
-import Game.*;
 import Game.Entities.PlayerClasses.*;
 import Game.Entities.Character;
 
@@ -25,7 +25,7 @@ public class JsonInput {
         try {
             String content = new String(Files.readAllBytes(Paths.get(accountPath)), StandardCharsets.UTF_8);
             JSONObject obj = new JSONObject(content);
-            JSONArray accountsArray = (JSONArray) obj.get("Game/accounts");
+            JSONArray accountsArray = (JSONArray) obj.get("accounts");
 
             ArrayList<Account> accounts = new ArrayList<>();
             for (int i = 0; i < accountsArray.length(); i++) {

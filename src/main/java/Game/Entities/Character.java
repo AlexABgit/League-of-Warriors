@@ -2,6 +2,8 @@ package Game.Entities;
 
 import java.util.Random;
 
+import Game.Entities.PlayerClasses.Warrior;
+
 public abstract class Character extends Entity {
 	private String characterName;
 	private int xp;
@@ -36,5 +38,12 @@ public abstract class Character extends Entity {
 		currentMana = maxMana;	//entity field
 
 		this.basicAttackDamage = basicAttackDamage;	//entity field
+	}
+
+	public String toString() {
+		return "Character class: " + this.getClass().getName().substring(28)
+				+ "\nCharacter name: " + characterName 
+				+ "\nLvl: " + lvl
+				+ "\nXp: " + xp + "\n";
 	}
 }
