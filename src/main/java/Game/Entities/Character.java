@@ -1,8 +1,6 @@
 package Game.Entities;
 
-import java.util.Random;
 
-import Game.Entities.PlayerClasses.Warrior;
 
 public abstract class Character extends Entity {
 	private String characterName;

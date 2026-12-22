@@ -1,6 +1,9 @@
 package Game;
-// only for test
+import java.util.ArrayList;
+
+// ------------only for test---------------
 import java.util.Scanner;
+//-----------------------------------------
 
 /////////////////////
 public class Game{
@@ -12,8 +15,17 @@ public class Game{
 		PORTAL
 	}
 
-	public static void main(String[] args) {
-		Grid grid = Grid.getInstance();
+	static Scanner scanner = new Scanner(System.in);
+	static Grid grid = null;
+	static ArrayList<Account> accounts;
+
+	void chooseOption() {
+
+	}
+
+
+	public static void testEdgesOfMap() {
+		grid = Grid.getInstance();
 		Scanner scanner = new Scanner(System.in);
 
 		grid.showAdmin();
@@ -59,5 +71,25 @@ public class Game{
 		}
 		System.out.println("---------------------------------------");
 		System.out.println("Finished testing");
+	}
+
+	public void run() {
+		accounts = JsonInput.deserializeAccounts();
+
+		System.out.println("Welcome to League of Warriors");
+		System.out.println("Please enter your credentials:");
+		System.out.print("Email: ");
+
+		String mail  = scanner.nextLine();
+
+		System.out.print("\nPassword: ");
+
+		String password = scanner.nextLine();
+
+		
+
+	}
+	public static void main(String[] args) {
+		
 	}
 }

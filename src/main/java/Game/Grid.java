@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.random.*;
 import static Game.Game.CellEntityType.*;
+// import 
 class Grid extends ArrayList<ArrayList<Cell>> {
 
 	static Grid grid = null;
@@ -32,8 +33,6 @@ class Grid extends ArrayList<ArrayList<Cell>> {
 
 		int numberOfSanctuaries = random.nextInt((int)(2.0 / 9 * area), (int)(3.0 / 9 * area));
 		int numberOfEnemies = random.nextInt((int)(4.0 / 9 * area), (int)(5.0 / 9 * area));
-
-		// TODO: generare de cells
 
 		for(int i = 0; i < rows; ++i) {
 			for(int j = 0; j < columns; ++j) {
@@ -101,12 +100,19 @@ class Grid extends ArrayList<ArrayList<Cell>> {
 		return grid;
 	}
 
+	void battleEnemy() {
+		
+	}
+
 	public void goNorth() throws ImpossibleMove {
 		if(currentPlayerCell.rowIndex == 0)
 			throw new ImpossibleMove("The character can not go in the north.");
 		grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).type = VOID;
 
 		--currentPlayerCell.rowIndex;
+
+		if(grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).type == ENEMY)
+			battleEnemy();
 
 		grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).type = PLAYER;
 
@@ -121,6 +127,9 @@ class Grid extends ArrayList<ArrayList<Cell>> {
 
 		++currentPlayerCell.rowIndex;
 
+		if(grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).type == ENEMY)
+			battleEnemy();
+
 		grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).type = PLAYER;
 
 		grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).visited = true;
@@ -134,6 +143,9 @@ class Grid extends ArrayList<ArrayList<Cell>> {
 
 		++currentPlayerCell.columnIndex;
 
+		if(grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).type == ENEMY)
+			battleEnemy();
+
 		grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).type = PLAYER;
 
 		grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).visited = true;
@@ -146,6 +158,9 @@ class Grid extends ArrayList<ArrayList<Cell>> {
 		grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).type = VOID;
 
 		--currentPlayerCell.columnIndex;
+
+		if(grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).type == ENEMY)
+			battleEnemy();
 
 		grid.get(currentPlayerCell.rowIndex).get(currentPlayerCell.columnIndex).type = PLAYER;
 
